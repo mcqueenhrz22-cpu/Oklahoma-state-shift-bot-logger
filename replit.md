@@ -1,36 +1,56 @@
-# [Project name]
+# Oklahoma State Shift Bot
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A production-ready Discord bot for **Oklahoma State Roleplay**. Employees select their department from an Employment Panel, clock in, take breaks, and clock out — with per-minute pay calculations and full SQLite persistence.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- `node artifacts/discord-bot/src/index.js` — start the bot (workflow: "Oklahoma State Shift Bot")
+- `node artifacts/discord-bot/src/deploy-commands.js` — register slash commands with Discord (run once after setup)
+
+## Required Secrets
+
+- `DISCORD_TOKEN` — your bot token from the Discord Developer Portal
+- `CLIENT_ID` — your application/client ID from the Discord Developer Portal
+
+## Optional Secrets
+
+- `BANNER_URL` — URL of the Oklahoma State Roleplay banner image (shown in all embeds)
 
 ## Stack
 
-- pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- Node.js 24, Discord.js v14
+- `node:sqlite` (built-in Node.js 22.5+ SQLite — no native compilation)
+- dotenv for environment configuration
+
+## Bot Features
+
+- `/setup` — Post the Employment Panel (admin-only)
+- `/profile` — View Roblox username, lifetime earnings, total hours
+- `/history` — View last N completed shifts
+- `/paycheck` — Check estimated pay for current shift
+- `/leaderboard` — Top 10 earners
+- `/adminreload` — Hot-reload slash commands (owner-only)
+- Shift flow: department selection → role verification → session check → Roblox username → confirmation → clock in
+- Break / Resume / End shift buttons
+- Security logging + owner DM on unauthorized access
+- Shift logs posted to Bot Updates channel
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/discord-bot/src/` — all bot source code
+- `artifacts/discord-bot/src/commands/` — slash command definitions
+- `artifacts/discord-bot/src/interactions/` — shift start/break/end logic
+- `artifacts/discord-bot/src/handlers/` — interaction routers (buttons, menus, modals)
+- `artifacts/discord-bot/src/database/` — SQLite schema and prepared statements
+- `artifacts/discord-bot/src/utils/` — constants (IDs, pay rates), formatters, session check, logger
+- `artifacts/discord-bot/data/bot.db` — SQLite database (auto-created)
 
-## Architecture decisions
+## IDs configured
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
-
-## Product
-
-_Describe the high-level user-facing capabilities of this app once they exist._
+- Guild: `1526432726402728027`
+- Session Channel: `1526438573425819678`
+- Bot Updates Channel: `1526438619974471710`
+- Owner: `1367972415900090392`
 
 ## User preferences
 
@@ -38,8 +58,7 @@ _Populate as you build — explicit user instructions worth remembering across s
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
-
-## Pointers
-
-- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+- Always run `node src/deploy-commands.js` after adding new slash commands — they won't appear until deployed to Discord.
+- The bot uses `node:sqlite` (Node.js built-in). Requires Node.js ≥ 22.5.0.
+- The "SQLite is an experimental feature" warning is expected and harmless.
+- Session status is read from the latest embed in channel `1526438573425819678`. Shifts are blocked if no online embed is found.

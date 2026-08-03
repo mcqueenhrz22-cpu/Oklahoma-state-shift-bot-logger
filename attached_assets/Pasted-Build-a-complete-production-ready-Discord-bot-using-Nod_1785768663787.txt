@@ -1,0 +1,427 @@
+Build a complete production-ready Discord bot using Node.js, Discord.js v14, and SQLite called "Oklahoma State Shift Bot."
+
+The bot must be fully deployable to Koyeb, Railway, or Replit Deployments.
+
+Use a professional file structure and modern Discord.js architecture.
+
+====================================
+GENERAL FEATURES
+====================================
+
+• Use Discord.js v14
+• Use slash commands
+• Use buttons
+• Use select menus
+• Use modals
+• Use SQLite
+• Store data permanently
+• Railway and Koyeb ready
+• Environment variables using .env
+• Error handling
+• Auto reconnect
+• README with setup instructions
+
+====================================
+SERVER INFORMATION
+====================================
+
+Guild ID:
+1526432726402728027
+
+Session Channel ID:
+1526438573425819678
+
+Bot Updates Channel ID:
+1526438619974471710
+
+Owner Discord ID:
+1367972415900090392
+
+====================================
+ROLE IDS
+====================================
+
+Police
+1533191337694859284
+
+Fire
+1533191394338803872
+
+EMS
+1533663047514587277
+
+Highway Patrol
+1533191482188763316
+
+Department of Transportation
+1533191576204087386
+
+US Army
+1533661584310800507
+
+Oklahoma Customs & Auto Body
+1533191646676652214
+
+Custom Business Employee
+1533661665533497364
+
+====================================
+MAIN PANEL
+====================================
+
+Create a /setup command.
+
+Only administrators can use it.
+
+The command posts an Employment Panel.
+
+Use my Oklahoma State Roleplay banner image at the top of every embed.
+
+Panel Title:
+
+Oklahoma State Roleplay Employment Center
+
+Description:
+
+Select the department you are currently working in.
+
+WARNING:
+
+Choosing a department or rank you are not authorized to work in to receive higher pay is considered abuse.
+
+Attempts are logged.
+
+Violators may be permanently banned.
+
+Buttons:
+
+Police Department
+
+Fire Department
+
+EMS
+
+Highway Patrol
+
+Department of Transportation
+
+US Army
+
+Oklahoma Customs & Auto Body Shop
+
+Custom Business
+
+====================================
+SESSION CHECK
+====================================
+
+Before allowing a shift to start, check the latest embed in channel
+
+1526438573425819678
+
+If the latest embed contains:
+
+Status: Offline
+
+or
+
+🔴 Offline
+
+deny the shift.
+
+If it contains:
+
+Status: Online
+
+or
+
+🟢 Online
+
+allow the shift.
+
+====================================
+ROBLOX USERNAME
+====================================
+
+When a member starts their first shift:
+
+Ask for Roblox Username.
+
+Save it permanently.
+
+Future shifts automatically use the saved username.
+
+Create a Change Username button.
+
+====================================
+SHIFT SYSTEM
+====================================
+
+When the employee confirms:
+
+Start shift timer.
+
+Store:
+
+Discord ID
+
+Roblox Username
+
+Department
+
+Hourly Pay
+
+Start Time
+
+Session
+
+Database ID
+
+Do not allow multiple active shifts.
+
+====================================
+BREAK BUTTON
+====================================
+
+Allow
+
+Break
+
+Resume
+
+End Shift
+
+Buttons.
+
+====================================
+PAY SYSTEM
+====================================
+
+Use these hourly rates exactly.
+
+EMS EMT
+
+35
+
+EMS Paramedic
+
+40
+
+Police
+
+40
+
+Fire
+
+38
+
+Highway Patrol
+
+45
+
+US Customs
+
+42
+
+Auto Body Shop
+
+30
+
+Department of Transportation
+
+28
+
+Custom Business Employee
+
+25-50
+
+Custom Business Owner
+
+50-100+
+
+Army
+
+Private E1/E2
+30
+
+PFC
+32
+
+Specialist
+35
+
+Sergeant
+40
+
+Staff Sergeant
+45
+
+Sergeant First Class
+50
+
+Master Sergeant
+55
+
+Sergeant Major
+60
+
+Warrant Officer
+55-70
+
+Officer
+60-90
+
+General
+100+
+
+Calculate earnings accurately to the minute.
+
+====================================
+CUSTOM BUSINESS
+====================================
+
+When Custom Business is clicked,
+
+display an ephemeral select menu.
+
+Businesses:
+
+Buckeye Hauling
+
+Void's Commercial Mowing and Lawn Servicing
+
+Patriot Towing & Recovery
+
+American Industrial Auction Group
+
+====================================
+END SHIFT
+====================================
+
+When End Shift is clicked,
+
+show an ephemeral embed.
+
+Display:
+
+Roblox Username
+
+Department
+
+Business if applicable
+
+Time Worked
+
+Hourly Rate
+
+Total Earnings
+
+Shift Started
+
+Shift Ended
+
+====================================
+LOGGING
+====================================
+
+Send logs to
+
+1526438619974471710
+
+Include
+
+User
+
+Roblox Username
+
+Department
+
+Business
+
+Shift Time
+
+Hourly Rate
+
+Total Earnings
+
+====================================
+SECURITY
+====================================
+
+Verify department roles before allowing shifts.
+
+If user selects a department they do not have permission for:
+
+Deny shift.
+
+Log incident.
+
+DM owner
+
+1367972415900090392
+
+with full details.
+
+====================================
+DATABASE
+====================================
+
+Store:
+
+Users
+
+Roblox usernames
+
+Shift history
+
+Current shifts
+
+Businesses
+
+Army ranks
+
+Lifetime earnings
+
+Hours worked
+
+====================================
+COMMANDS
+====================================
+
+/setup
+
+/leaderboard
+
+/history
+
+/paycheck
+
+/profile
+
+/adminreload
+
+====================================
+PROJECT
+====================================
+
+Generate the COMPLETE project.
+
+Generate every file.
+
+Generate package.json
+
+README.md
+
+.env.example
+
+Railway configuration
+
+Koyeb configuration
+
+Dockerfile
+
+SQLite database
+
+Deployable immediately after inserting the Discord token.
+
+The finished project should contain professional comments, clean code, and production-ready architecture.

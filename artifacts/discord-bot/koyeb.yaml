@@ -1,0 +1,14 @@
+name: oklahoma-state-shift-bot
+
+services:
+  - name: bot
+    type: worker
+    git:
+      branch: main
+    build:
+      type: dockerfile
+      dockerfile: Dockerfile
+    env:
+      - key: NODE_ENV
+        value: production
+    routes: []
