@@ -41,3 +41,8 @@ timeoutMs = 20000
 
 [nix]
 channel = "stable-25_05"
+
+[userenv]
+
+[userenv.shared]
+BANNER_URL = "https://cdn.discordapp.com/attachments/1526438616614572233/1533855353836535938/IMG_3344.png?ex=6a72019e&is=6a70b01e&hm=d685bd6d5984991762118baab7731f9a910136c7c23fd0ac9953b6c23ad97c44&"
